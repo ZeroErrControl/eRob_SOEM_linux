@@ -1,15 +1,20 @@
 # URT EtherCAT Maindevice
+## Introduction
 CANopen over EtherCAT (CoE) maindevice for the rover's EtherCAT network.  
+
 This URT EtherCAT maindevice uses the SOEM library to handle EtherCAT service and process data exchange.  
 https://github.com/openethercatsociety/soem  
-This implementation is adapted from the eRob_SOEM_Linux repository from ZeroErr.  
+
+This implementation is forked from the eRob_SOEM_Linux repository from ZeroErr.  
 https://github.com/ZeroErrControl/eRob_SOEM_linux  
   
-`./demo/` contains multiple independent programs which implement demonstrations of CiA-402 control modes.  
-`./src/` contains the main program that runs on the URT rover's maindevice.  
+`demo/` contains multiple independent programs which implement demonstrations of CiA-402 control modes.  
+`src/` contains the main program that runs on the URT rover's maindevice.  
+`doc/` contains documentation related to system overview, introduction to EtherCAT, introduction to CANopen, motion trajectory notes, known issues.  
+
 > **Note:** This program works with Ubuntu Linux with real-time kernel capabilities. Compatability with other OS not been tested.
 
-### URT maindevice usage
+## URT maindevice usage
 1. **Check the EtherCAT port network interface is configured correctly:**  
 
 First run:  
@@ -55,7 +60,7 @@ Option 2: With another network interface:
 sudo ./build/src/main <if_name>
 ```
 
-### URT maindevice configuration
+## URT maindevice configuration
 The maindevice is configured at compile time in `/src/config.h`. All values are `constexpr` in the `config` namespace. Invalid values are caught at compile time by `static_assert`.
 
 #### EtherCAT master configuration

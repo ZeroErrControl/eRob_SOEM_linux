@@ -1,4 +1,4 @@
-# URT Motion Planning Notes
+# URT: Motion Planning
 
 ### Parameters
 - `MAX_VELOCITY`: $v_{max}$
