@@ -60,9 +60,9 @@ bool pdo_write_mapping(uint16 slave, uint16 pdo_index, uint16 assign_index,
     if (!sdo_write_value<uint8>(slave, pdo_index, 0x00, count)) return false;
 
     // Assign the mapping object to the sync manager
-    if (!sdo_write_value<uint16>(slave, assign_index, 0x00, 0x0000)) return false;
+    if (!sdo_write_value<uint8>(slave, assign_index, 0x00, 0x0000)) return false;
     if (!sdo_write_value<uint16>(slave, assign_index, 0x01, pdo_index)) return false;
-    if (!sdo_write_value<uint16>(slave, assign_index, 0x00, 0x0001)) return false;
+    if (!sdo_write_value<uint8>(slave, assign_index, 0x00, 0x0001)) return false;
 
     return true;
 }
