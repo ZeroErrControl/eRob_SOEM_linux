@@ -56,7 +56,8 @@ constexpr int MAX_MOTORS = 16;
 
 // CiA 402 mode of operation for each motor in bus order (entry 0 = slave 1)
 // MODE_CSV and MODE_CSP supported
-constexpr int8_t MOTOR_MODES[] = {MODE_CSV, MODE_CSV, MODE_CSV, MODE_CSV, MODE_CSP, MODE_CSV};
+// slaves 1-4 are the steering pivots (FR, BR, BL, FL), positioned by the rover over the IPC socket
+constexpr int8_t MOTOR_MODES[] = {MODE_CSP, MODE_CSP, MODE_CSP, MODE_CSP, MODE_CSP, MODE_CSV};
 constexpr int NUM_MOTORS = static_cast<int>(std::size(MOTOR_MODES));
 
 constexpr bool motor_modes_supported() {
@@ -99,13 +100,27 @@ static_assert(CSV_PROFILE_ACCEL > 0 && CSV_PROFILE_ACCEL <= MAX_ACCELERATION,
             "CSV_PROFILE_ACCEL must be > 0 and <= drive MAX_ACCELERATION");
 
 // demo values
-constexpr double DEMO_CSP_SWING_DEG[] = {0.0, 0.0, 0.0, 0.0, 90.0, 0.0};
-static_assert(std::size(DEMO_CSP_SWING_DEG) == NUM_MOTORS, "DEMO_CSP_SWING_DEG is wrong size");
 constexpr double DEMO_CSV_VELOCITY_DEG[] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 static_assert(std::size(DEMO_CSV_VELOCITY_DEG) == NUM_MOTORS, "DEMO_CSV_VELOCITY_DEG is wrong size");
 
 // Print TXPDO data every N cycles
 constexpr int TELEMETRY_PRINT_INTERVAL = 250;
+
+
+
+/*
+ * Rover IPC config
+ */
+
+constexpr const char *SOCKET_DIR = "/tmp/rover";
+//rover sends MotorCommand here for this to receive
+constexpr const char *COMMAND_SOCKET_PATH = "/tmp/rover/ecat_cmd.sock";
+
+//this process sends MasterStatus messages here
+constexpr const char *STATUS_SOCKET_PATH = "/tmp/rover/ecat_status.sock";
+
+//period to send MasterStatus commands
+constexpr int STATUS_PERIOD_MS = 50;
 
 }
 

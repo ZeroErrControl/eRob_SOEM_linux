@@ -1,0 +1,42 @@
+syntax = "proto3";
+package ethercat;
+
+/*
+messages between the rover and eact process
+
+msut be same as in software-core
+*/
+
+
+///A command sent from the rover to the ecat process
+message MotorCommand {
+  ///Target for each motor
+  repeated MotorTarget targets = 1;
+}
+
+
+///The position a motor should move to
+message MotorTarget {
+  ///The ethercat bus position of the motor, starting from 1
+  uint32 slave_index = 1;
+  ///The absoloute goal position in degrees for which the ecat process will plan on how to move
+  double position_deg = 2;
+}
+
+
+///A command sent from the ecat process to the rover
+message MasterStatus {
+  ///One per motor on the bus
+  repeated MotorStatus motors = 1;
+}
+
+message MotorStatus {
+  ///ecat bus position, starting at 1
+  uint32 slave_index = 1;
+
+  ///The position of the motor in degrees
+  double position_deg = 2;
+
+  ///The velocity of the motor in degrees/s
+  double velocity_deg_s = 3;
+}

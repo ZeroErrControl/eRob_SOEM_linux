@@ -106,6 +106,7 @@ target_include_directories(soem
 )
 
 add_subdirectory(cia402)
+add_subdirectory(proto)
 add_subdirectory(src)
 
 if(BUILD_DEMOS)

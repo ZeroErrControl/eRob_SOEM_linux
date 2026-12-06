@@ -11,6 +11,7 @@
 #include "config.h"
 #include "ecat_master.h"
 #include "ecat_rt.h"
+#include "ipc.h"
 #include "rt_utils.h"
 
 /**
@@ -51,6 +52,11 @@ int main(int argc, char **argv) {
     const char *if_name = (argc > 1) ? argv[1] : config::DEFAULT_IF_NAME;
 
     if (!rt_setup_process(config::PROCESS_CPU_CORES, std::size(config::PROCESS_CPU_CORES))) {
+        return EXIT_FAILURE;
+    }
+
+    //start IPC
+    if (!ipc_start()) {
         return EXIT_FAILURE;
     }
 
